@@ -325,17 +325,6 @@ resource "aws_route53_record" "datagov_acmechallengewwwacmechallengewwwdatagovex
 }
 
 
-resource "aws_route53_record" "datagov_admincatalogadmincatalogbspdatagov_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "admin-catalog"
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["admin-catalog-bsp.data.gov"]
-
-}
-
-
 resource "aws_route53_record" "datagov_catalogdatagovexternaldomainsproductioncloudgov_cname" {
   zone_id = aws_route53_zone.datagov_zone.zone_id
   name    = "catalog"
@@ -455,6 +444,7 @@ resource "aws_route53_record" "datagov_federationfederationdatagovexternaldomain
   records = ["federation.data.gov.external-domains-production.cloud.gov."]
 
 }
+
 
 resource "aws_route53_record" "datagov_inventoryinventorybspdatagov_cname" {
   zone_id = aws_route53_zone.datagov_zone.zone_id
@@ -685,82 +675,5 @@ resource "aws_route53_record" "datagov_dmarcvDMARC1prejectfo1pct100ri86400ruamai
 
   ttl     = 300
   records = ["v=DMARC1; p=reject; fo=1; pct=100; ri=86400; rua=mailto:gsalogin@rua.agari.com,mailto:dmarcreports@gsa.gov,mailto:reports@dmarc.cyber.dhs.gov; ruf=mailto:gsalogin@ruf.agari.com,mailto:dmarcfailures@gsa.gov"]
-
-}
-
-
-resource "aws_route53_record" "datagov_00bc66d9e476816ba3d1521a99299217catalog8f05f6bd13f92abbf416a1a1bebd7a94xmkpffzlvdacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_00bc66d9e476816ba3d1521a99299217.catalog"
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_8f05f6bd13f92abbf416a1a1bebd7a94.xmkpffzlvd.acm-validations.aws."]
-
-}
-
-
-resource "aws_route53_record" "datagov_bafcc0ee223ea343cb6b478aa300a182catalogstagefb09f0b389b6e9a8eeefc817364e9df9cltjbwlkcyacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_bafcc0ee223ea343cb6b478aa300a182.catalog-stage.data.gov."
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_6860e6e39504b0ca7f5dcbd5ba8f678c.cltjbwlkcy.acm-validations.aws."]
-
-}
-
-
-resource "aws_route53_record" "datagov_108d9367ec7e67814fe17cc2a0173a81catalogdevfb09f0b389b6e9a8eeefc817364e9df9cltjbwlkcyacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_108d9367ec7e67814fe17cc2a0173a81.catalog-dev.data.gov."
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_fb09f0b389b6e9a8eeefc817364e9df9.cltjbwlkcy.acm-validations.aws."]
-
-}
-
-
-resource "aws_route53_record" "datagov_fbdc0bd71613d2b72e512cfcc88c2f19harvestdatagov82c220ac76833c3f14a1b2e56a1427d3jkddzztszmacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_fbdc0bd71613d2b72e512cfcc88c2f19.harvest.data.gov."
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_82c220ac76833c3f14a1b2e56a1427d3.jkddzztszm.acm-validations.aws."]
-
-}
-
-
-resource "aws_route53_record" "datagov_06f14e249fa6fc347ac7940c90271b04harvestdev46b1d45cd64fd7ee56dd0e20752321d3jkddzztszmacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_06f14e249fa6fc347ac7940c90271b04.harvest-dev.data.gov."
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_46b1d45cd64fd7ee56dd0e20752321d3.jkddzztszm.acm-validations.aws."]
-
-}
-
-
-resource "aws_route53_record" "datagov_7aaf51f653adfc23bd6e74a2edfab070harveststage62238e32c6fcdc9ca67093229a71a644jkddzztszmacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_7aaf51f653adfc23bd6e74a2edfab070.harvest-stage.data.gov."
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_62238e32c6fcdc9ca67093229a71a644.jkddzztszm.acm-validations.aws."]
-
-}
-
-
-resource "aws_route53_record" "datagov_aee06ef2c7b50b3abf04c9e064c6ec2btestdatagov5f1bf3fb09d69514701a6614ca197e95jkddzztszmacmvalidationsaws_cname" {
-  zone_id = aws_route53_zone.datagov_zone.zone_id
-  name    = "_aee06ef2c7b50b3abf04c9e064c6ec2b.test.data.gov."
-  type    = "CNAME"
-
-  ttl     = 300
-  records = ["_5f1bf3fb09d69514701a6614ca197e95.jkddzztszm.acm-validations.aws."]
 
 }
