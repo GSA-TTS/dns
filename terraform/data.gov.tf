@@ -314,6 +314,17 @@ resource "aws_route53_record" "datagov_acmechallengeinventoryacmechallengeinvent
 }
 
 
+resource "aws_route53_record" "datagov_acmechallengeinventoryacmechallengeinventorynextdatagovexternaldomainsproductioncloudgov_cname" {
+  zone_id = aws_route53_zone.datagov_zone.zone_id
+  name    = "_acme-challenge.inventory-next"
+  type    = "CNAME"
+
+  ttl     = 300
+  records = ["_acme-challenge.inventory-next.data.gov.external-domains-production.cloud.gov."]
+
+}
+
+
 resource "aws_route53_record" "datagov_acmechallengewwwacmechallengewwwdatagovexternaldomainsproductioncloudgov_cname" {
   zone_id = aws_route53_zone.datagov_zone.zone_id
   name    = "_acme-challenge.www"
@@ -453,6 +464,17 @@ resource "aws_route53_record" "datagov_inventoryinventorybspdatagov_cname" {
 
   ttl     = 300
   records = ["inventory.data.gov.external-domains-production.cloud.gov."]
+
+}
+
+
+resource "aws_route53_record" "datagov_inventoryinventorynextdatagov_cname" {
+  zone_id = aws_route53_zone.datagov_zone.zone_id
+  name    = "inventory-next"
+  type    = "CNAME"
+
+  ttl     = 300
+  records = ["inventory-next.data.gov.external-domains-production.cloud.gov."]
 
 }
 
